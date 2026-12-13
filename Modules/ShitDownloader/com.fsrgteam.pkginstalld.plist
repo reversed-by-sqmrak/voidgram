@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    The installer's unsandboxed half.
+
+    LegacyGram cannot run dpkg itself: a process it spawns inherits the app
+    sandbox, which refuses the rename() dpkg needs to commit /var/lib/dpkg, and
+    refuses the launchd socket too. Dropping a file in a directory is the one
+    thing it is still allowed to do, so that is the interface — this job wakes
+    on the queue directory changing and does the install from a process that
+    was never a child of the app.
+
+    Not a resident daemon: WatchPaths starts it, it drains the queue, it exits.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.fsrgteam.pkginstalld</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/libexec/pkginstalld</string>
+		<string>watch</string>
+	</array>
+	<key>WatchPaths</key>
+	<array>
+		<string>/var/db/legacygram-install</string>
+		<!--
+		    The parent as well. If the queue directory is ever removed, the
+		    watch on it dies with it; a request then recreates the directory,
+		    which changes /var/db and wakes us, and starting re-establishes
+		    both watches.
+		-->
+		<string>/var/db</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<false/>
+</dict>
+</plist>

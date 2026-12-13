@@ -1,0 +1,46 @@
+# build outputs at the repository root, sources under tools/build are tracked
+/build/
+/dist/
+/analysis/
+/build-out*/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.xcarchive
+*.dSYM
+*.hmap
+
+# release artifacts
+*.ipa
+*.deb
+*.Packages
+
+# the local copy of config.h.example and signing material
+/config.h
+/Config/PrivateConfig.*
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.pfx
+*.pem
+*.key
+*.csr
+*.cer
+
+# helper binaries built by the project
+Modules/NekroEngine/Bin/
+Modules/ShitDownloader/Bin/
+
+# theos and python
+.theos/
+__pycache__/
+*.pyc
+
+# logs and editor noise
+*.log
+*.crash
+*.ips
+.DS_Store
+*~

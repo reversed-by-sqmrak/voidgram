@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+   The shared scheme, so that a fresh checkout has something to build without
+   Xcode inventing one. Every action is pinned to "Release Hockeyapp": the Debug
+   configurations fail inside MtProtoKit before the build ever reaches Telegraph,
+   so Release Hockeyapp is the configuration that actually produces an app.
+
+   buildImplicitDependencies stays on. The subprojects are wired as explicit
+   dependencies, but LegacyComponents, libtgvoip and Lottie are also reached
+   through product references, and turning implicit resolution off has silently
+   linked stale archives here before.
+-->
+<Scheme
+   LastUpgradeVersion = "0460"
+   version = "1.3">
+   <BuildAction
+      parallelizeBuildables = "YES"
+      buildImplicitDependencies = "YES">
+      <BuildActionEntries>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D08805AB156E8F3600311537"
+               BuildableName = "Telegram.app"
+               BlueprintName = "Telegraph"
+               ReferencedContainer = "container:Telegraph.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      buildConfiguration = "Release Hockeyapp">
+      <Testables>
+      </Testables>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "D08805AB156E8F3600311537"
+            BuildableName = "Telegram.app"
+            BlueprintName = "Telegraph"
+            ReferencedContainer = "container:Telegraph.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
+   </TestAction>
+   <LaunchAction
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      launchStyle = "0"
+      useCustomWorkingDirectory = "NO"
+      buildConfiguration = "Release Hockeyapp"
+      ignoresPersistentStateOnLaunch = "NO"
+      debugDocumentVersioning = "YES"
+      allowLocationSimulation = "YES">
+      <BuildableProductRunnable>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "D08805AB156E8F3600311537"
+            BuildableName = "Telegram.app"
+            BlueprintName = "Telegraph"
+            ReferencedContainer = "container:Telegraph.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+      <AdditionalOptions>
+      </AdditionalOptions>
+   </LaunchAction>
+   <ProfileAction
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      savedToolIdentifier = ""
+      useCustomWorkingDirectory = "NO"
+      buildConfiguration = "Release Hockeyapp"
+      debugDocumentVersioning = "YES">
+      <BuildableProductRunnable>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "D08805AB156E8F3600311537"
+            BuildableName = "Telegram.app"
+            BlueprintName = "Telegraph"
+            ReferencedContainer = "container:Telegraph.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+   </ProfileAction>
+   <AnalyzeAction
+      buildConfiguration = "Release Hockeyapp">
+   </AnalyzeAction>
+   <ArchiveAction
+      buildConfiguration = "Release Hockeyapp"
+      revealArchiveInOrganizer = "YES">
+   </ArchiveAction>
+</Scheme>

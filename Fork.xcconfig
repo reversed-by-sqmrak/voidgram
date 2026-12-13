@@ -1,0 +1,5 @@
+TELEGRAM_APP_VERSION = 0.0.1
+TELEGRAM_APP_NAME = VoidGram
+TELEGRAPH_BUNDLE_ID=com.example.VoidGram
+
+#include "Common.xcconfig"

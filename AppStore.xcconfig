@@ -1,0 +1,5 @@
+TELEGRAM_APP_NAME = VoidGram
+TELEGRAPH_BUNDLE_ID=com.example.VoidGram
+TELEGRAM_APPSTORE_ID = @686449807
+
+#include "Common.xcconfig"

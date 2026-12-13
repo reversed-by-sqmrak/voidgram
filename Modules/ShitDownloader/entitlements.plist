@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    Without these MobileInstallationInstall returns -1 no matter who calls it or
+    from where: the SPI is gated on the caller's entitlements, not on root. This
+    is the same pair the standalone legacygram-mobile-install carries.
+-->
+<plist version="1.0">
+<dict>
+	<key>platform-application</key>
+	<true/>
+	<key>com.apple.private.mobileinstall.allowedSPI</key>
+	<array>
+		<string>Install</string>
+		<string>Lookup</string>
+	</array>
+</dict>
+</plist>
